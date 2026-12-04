@@ -37,7 +37,7 @@ Gradle đọc mặc định file cấu hình trên. Có thể đặt `TOTO_SIGNI
 3. Thêm kiểm tra bản mới, thông tin phiên bản, tải APK an toàn và mở xác nhận cài đặt của Android; giữ nguyên applicationId và khóa ký, kiểm tra versionCode và chữ ký trước khi mở installer. Không tự cập nhật âm thầm hoặc bỏ qua xác nhận hệ thống.
 4. Thử cài đè release v1 → release v2 trên cùng khóa và kiểm tra dữ liệu/phiên. Đây là ca cần xác minh; nếu chưa chạy phải ghi rõ trong ghi chú phát hành, không coi updater đã được kiểm chứng end-to-end.
 
-Khóa release mới khác khóa debug đang dùng. Chưa có phương án chuyển debug → release được thử trên máy này; không gỡ app, clear dữ liệu hay hứa cài đè trực tiếp giữa hai khóa khác nhau. Giữ nguyên bản debug của chủ app trong lúc chuẩn bị. Điều này không ảnh hưởng khả năng cài đè các bản release sau nếu ngay từ bản đầu chia sẻ dùng cùng khóa.
+Khóa release mới khác khóa debug đang dùng. Đã thử chuyển debug → release trên điện thoại chủ app ngày04–05/12/2026 bằng Export everything, kiểm tra ZIP/DB và giữ backup trên Mac, sau đó được chủ app xác nhận gỡ debug/cài release/khôi phục ZIP. Không thể cài đè trực tiếp giữa hai khóa khác nhau, không tự gỡ hoặc clear dữ liệu khi chưa có xác nhận và backup đã kiểm tra. Điều này không ảnh hưởng khả năng cài đè các bản release sau nếu ngay từ bản đầu chia sẻ dùng cùng khóa.
 
 Theo dõi tiến độ/thử nghiệm tại ToTo-TEST-RESULTS.md. Giữ GPL-3.0 và ghi công dự án gốc như phạm vi đã thống nhất.
 
@@ -85,3 +85,7 @@ Giữ một bản sao riêng an toàn của keystore và cấu hình ký ngoài 
 Đã phát hành stable/latest tag v1001, versionCode1001, cùng khóa ký với v1000. Link: https://github.com/tototadofficial-21ck/ToTo-TAD-Music/releases/tag/v1001 . Người đang dùng release1.0.0 mở Hồ sơ → Giới thiệu ứng dụng → Kiểm tra cập nhật → Tải bản cập nhật; cho phép cài từ ToTo trong Android nếu được hỏi, quay lại bấm Cài đặt và xác nhận. Không cần đổi tài khoản hoặc cấu hình Supabase.
 
 Chỉ port ba sửa lỗi playlist/video/offline; không nâng toàn bộ lên Mochy8.5.2. Test chi tiết và các ca máy thật chưa chạy trong ToTo-TEST-RESULTS.md. JDK máy build hiện có tại đường dẫn trong ~/Library/Caches/ToToBuild/jdk21-home.txt; có thể đặt JAVA_HOME theo file đó khi Android Studio không được cài.
+
+## Điện thoại chủ app sau chuyển bản (05/12/2026)
+
+Đã dùng release1.0.1 đúng khóa ký; thư viện và lịch sử được đối chiếu từ ZIP sau restore, khớp backup trước chuyển. Kiểm tra cập nhật trong app báo chưa có bản mới hơn và không báo khác chữ ký. Phiên Supabase được tạo lại bằng đăng nhập trực tiếp, không chép từ backup. Các bản release tiếp theo giữ applicationId/khóa ký và tăng versionCode; không cần lặp lại việc gỡ debug. Bản ZIP và APK debug cũ vẫn được giữ ở thư mục backup riêng trên Mac, ngoài Git.

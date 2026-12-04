@@ -376,3 +376,20 @@ Theo yêu cầu mới đã được người dùng chấp thuận, thay thế ch
 - Upload APK + checksum sidecar vào draft. Endpoint API lấy draft theo tag trả 404; CLI publish thành công. Sau publish đã xác minh API latest công khai là v1001, stable/non-draft; GitHub asset digest/size khớp local; tải APK công khai không đăng nhập qua curl và tính lại SHA256/size khớp; source tag resolve đúng commit build.
 - Release: https://github.com/tototadofficial-21ck/ToTo-TAD-Music/releases/tag/v1001
 - Không có điện thoại kết nối (adb devices trống). Chưa thử lại UI sắp xếp, bài offline, video YouTube online, đăng nhập/logout/khóa tài khoản hay cài đè release→release giữ dữ liệu trên thiết bị thật. Không có thay đổi schema Room/migration Supabase, Auth hay thứ tự nguồn nhạc ở đợt này. Release notes nêu rõ các ca thiếu và phạm vi port ba sửa lỗi. Không cài release đè lên máy debug, không uninstall/clear data.
+
+
+## 2026-12-04 — chuyển điện thoại chủ app từ debug sang release
+
+- Nhận đúng Samsung qua USB. Xác minh bản đang cài debuggable=true, versionCode1000/1.0.0; certificate APK cài trên máy khác certificate release. Không thử bỏ qua kiểm tra chữ ký.
+- Dùng Export everything của app, lưu ZIP trong Downloads điện thoại và chép sang thư mục backup riêng trên Mac (ngoài repo, quyền thư mục700/file600). Giữ thêm APK debug cũ. ZIP testzip/CRC PASS, manifest hợp lệ, SQLite integrity_check ok, count thư viện/lịch sử/playlist khớp manifest; phiên Supabase không có trong archive, các khóa cookie/token phổ biến không xuất trong settings. Không đưa archive, DB, giá trị profile hay số liệu nghe cá nhân lên GitHub.
+- Sau khi backup đã kiểm tra, hỏi xác nhận vì chủ app trước đó dặn không tự gỡ/xóa dữ liệu. Chủ app đồng ý rõ ràng chuyển sang release và khôi phục ZIP. Đối chiếu lại checksum backup/APK release rồi force-stop, uninstall bản debug và install release1.0.1: cả hai Success.
+- Bản cài mới debuggable=false, versionCode1001/versionName1.0.1. Đã mở app; đang chờ chủ app xử lý quyền ban đầu và tự nhập Supabase. Chưa nhập password/token/cookie, chưa bypass Auth gate. ZIP chưa được import ở thời điểm ghi này; chưa kết luận khôi phục thành công hay dữ liệu sau chuyển đã được xác nhận.
+
+
+### 2026-12-05 — hoàn tất khôi phục và kiểm tra khóa ký
+
+- Sau khi chủ app tự đăng nhập Supabase và YouTube, vào Import everything, chọn đúng ZIP đã xuất trong Downloads. SHA256 file trên điện thoại khớp bản Mac đã kiểm tra. Người dùng đã đồng ý rõ ràng khôi phục ZIP trong xác nhận chuyển release trước đó.
+- Import báo Done/restarting, app tự khởi động lại vào Home, không yêu cầu Supabase đăng nhập lại. Dùng luồng import của app, không ghi thẳng DB hoặc phiên bằng adb/run-as.
+- Xuất ZIP kiểm chứng sau restore bằng tên khác, giữ nguyên backup gốc, chép vào cùng thư mục backup riêng trên Mac. CRC ZIP và SQLite integrity_check ok; count thư viện/playlist/event khớp backup gốc; tập ID bài trong thư viện và toàn bộ hàng event (history) khớp. Không đưa dữ liệu, số liệu nghe cá nhân hoặc phiên đăng nhập lên GitHub.
+- Kiểm tra live Hồ sơ → Giới thiệu → Kiểm tra cập nhật ngày05/12: báo “Chưa có phiên bản mới hơn”, không còn cảnh báo khác chữ ký. Xác nhận package đang cài versionCode1001/1.0.1, không debuggable. Đóng hộp cập nhật và trở về Profile.
+- Đây là ca debug → gỡ có xác nhận → cài release → restore thành công; không gọi là đã thử cài đè release1.0.0→release1.0.1 trên thiết bị. YouTube do chủ app tự đăng nhập trước import; chưa chạy lại phát online/local/nền sau khôi phục trong lượt này.
