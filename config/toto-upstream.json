@@ -43,6 +43,29 @@
     "app/src/main/res/values*/toto_updates.xml",
     "app/src/main/kotlin/com/mochyy/mochymusic/ui/screens/recap/IdCardBack.kt",
     "app/src/main/kotlin/com/mochyy/mochymusic/ui/screens/recap/RecapStoryPages.kt",
-    "app/src/main/kotlin/com/mochyy/mochymusic/ui/screens/recap/RecapStory.kt"
+    "app/src/main/kotlin/com/mochyy/mochymusic/ui/screens/recap/RecapStory.kt",
+    "app/src/main/kotlin/com/mochyy/mochymusic/ui/player/YouTubeVideoLookup.kt",
+    "app/src/main/kotlin/com/mochyy/mochymusic/ui/screens/playlist/LocalPlaylistScreen.kt",
+    "app/src/main/kotlin/com/mochyy/mochymusic/ui/screens/search/SearchScreen.kt"
+  ],
+  "applied_upstream_commits": [
+    {
+      "upstream_sha": "f93701137604a2ba104d2064e6c8193018a4643a",
+      "ported_for": "1.0.1",
+      "date": "2026-12-04",
+      "note": "Date-added sort defaults newest-first without toggling when reselected"
+    },
+    {
+      "upstream_sha": "b6a753a34d1fcf1b9c5161c06b67047f4c1288f4",
+      "ported_for": "1.0.1",
+      "date": "2026-12-04",
+      "note": "Official video artist matching and successful-stream cache only"
+    },
+    {
+      "upstream_sha": "4c69a6dc5a00e51694ec4ca29244a8b08a542e6c",
+      "ported_for": "1.0.1",
+      "date": "2026-12-04",
+      "note": "Offline search uses local library queue; chunk DB IDs and never fall back to network radio"
+    }
   ]
 }
