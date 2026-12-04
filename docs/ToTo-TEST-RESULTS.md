@@ -362,3 +362,17 @@ Theo yêu cầu mới đã được người dùng chấp thuận, thay thế ch
 - Release: https://github.com/tototadofficial-21ck/ToTo-TAD-Music/releases/tag/v1000
 - APK: https://github.com/tototadofficial-21ck/ToTo-TAD-Music/releases/download/v1000/ToTo-TAD-Music.apk
 - Không cài release lên điện thoại chủ app đang dùng debug; chưa có ca release→release giữ phiên/thư viện, unknown sources/installer, cài mới và đăng nhập trên thiết bị người dùng. Release notes ghi rõ giới hạn. Chủ app cần tạo/cấp quyền tài khoản Supabase và sao lưu khóa ký riêng; agent không thực hiện thao tác admin Supabase.
+
+
+## 2026-12-04 — ToTo 1.0.1 / v1001
+
+- Chủ app yêu cầu phát hành để người dùng cập nhật. Port chọn lọc ba commit upstream, không nhận toàn bộ Mochy 8.5.2: f9370113 (sort playlist), b6a753a3 (official video lookup/cache), 4c69a6dc (offline search). Chi tiết điều chỉnh và SHA đầy đủ trong ToTo-UPSTREAM-APPLIED.md/config/toto-upstream.json. Giữ review_base cũ vì phần lớn upstream chưa nhận.
+- Checkout Documents có file iCloud compressed,dataless; Git status và đọc local.properties không hoàn tất. Không reset, ghi đè file app, hoặc merge trên checkout đó. Dùng checkout riêng từ main đã phát hành b15f2597. Khôi phục URL/publishable key public từ APK v1000 vào file local.properties bị ignore, xác minh dự án khớp; không lấy session hay secret/service_role. Khóa ký vẫn đọc ngoài repo như trước.
+- Android Studio/JDK cũ không còn trên máy. Tải portable Eclipse Temurin JDK21 từ Adoptium API chính thức, xác minh SHA256, đặt trong ~/Library/Caches/ToToBuild. Không sửa Java toàn hệ thống.
+- Personal contract, resource checker và diff --check PASS. Quét diff mới không có secret/JWT/GitHub-token/Google-key mới, config/keystore riêng không được Git theo dõi. Cảnh báo Google API key cũ ở PoToken giữ nguyên, không đóng/che alert.
+- `:app:testUniversalFossDebugUnitTest :app:assembleUniversalFossRelease`: BUILD SUCCESSFUL (9m55s); 151 tests, 0 failures, 0 errors, 0 skipped, gồm 4 test mới về nghệ sĩ hợp tác, featuring, cache stream còn hạn/hết hạn. Không coi unit test là kiểm chứng mạng YouTube thật.
+- LintVital vẫn có 9 ExtraTranslation cũ ở values-in/player_bedside_strings.xml; không báo lint sạch.
+- APK vn.ToTo.music, versionCode1001/versionName1.0.1, minSdk24, không debuggable, đủ 4 ABI, có quyền installer FOSS. apksigner verify và certificate khớp cả pin ToTo lẫn APK v1000 đã tải từ GitHub. Supabase URL/publishable key trong DEX khớp v1000 (không in giá trị). APK 30261005 bytes; SHA256 d2fcd4f94d549c6c93abd7f4f1d25740c1f98ca117d3f388b451431ef1955db3. Source/tag v1001: 5eb00980be9020d48c9afd7570829927d5cf95e8.
+- Upload APK + checksum sidecar vào draft. Endpoint API lấy draft theo tag trả 404; CLI publish thành công. Sau publish đã xác minh API latest công khai là v1001, stable/non-draft; GitHub asset digest/size khớp local; tải APK công khai không đăng nhập qua curl và tính lại SHA256/size khớp; source tag resolve đúng commit build.
+- Release: https://github.com/tototadofficial-21ck/ToTo-TAD-Music/releases/tag/v1001
+- Không có điện thoại kết nối (adb devices trống). Chưa thử lại UI sắp xếp, bài offline, video YouTube online, đăng nhập/logout/khóa tài khoản hay cài đè release→release giữ dữ liệu trên thiết bị thật. Không có thay đổi schema Room/migration Supabase, Auth hay thứ tự nguồn nhạc ở đợt này. Release notes nêu rõ các ca thiếu và phạm vi port ba sửa lỗi. Không cài release đè lên máy debug, không uninstall/clear data.

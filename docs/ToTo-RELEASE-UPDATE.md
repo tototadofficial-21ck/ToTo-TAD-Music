@@ -79,3 +79,9 @@ Giữ một bản sao riêng an toàn của keystore và cấu hình ký ngoài 
 - Source tag: `v1000`, commit `9ddfda6d5a96fc2be34542da0ede0c3bb00e3ff8`.
 - SHA256 APK: `3f25575a29693419a74ae13f24cc38757434d0316155a20a862daefca2a7407f`.
 - Đã xác minh latest feed và tải APK công khai không cần đăng nhập GitHub; checksum tải về khớp bản local. Chưa thử tải/cài release→release trong app; không cài release lên điện thoại debug của chủ app.
+
+## Bản 1.0.1 — 04/12/2026
+
+Đã phát hành stable/latest tag v1001, versionCode1001, cùng khóa ký với v1000. Link: https://github.com/tototadofficial-21ck/ToTo-TAD-Music/releases/tag/v1001 . Người đang dùng release1.0.0 mở Hồ sơ → Giới thiệu ứng dụng → Kiểm tra cập nhật → Tải bản cập nhật; cho phép cài từ ToTo trong Android nếu được hỏi, quay lại bấm Cài đặt và xác nhận. Không cần đổi tài khoản hoặc cấu hình Supabase.
+
+Chỉ port ba sửa lỗi playlist/video/offline; không nâng toàn bộ lên Mochy8.5.2. Test chi tiết và các ca máy thật chưa chạy trong ToTo-TEST-RESULTS.md. JDK máy build hiện có tại đường dẫn trong ~/Library/Caches/ToToBuild/jdk21-home.txt; có thể đặt JAVA_HOME theo file đó khi Android Studio không được cài.
